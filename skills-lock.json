@@ -296,6 +296,15 @@
       "syncedAt": "2026-11-13",
       "computedHash": "b3eb40152b81f0c98fd2095a023c019452dbdce56f7540cc67fece2972db8369"
     },
+    "extract-taste": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "skillPath": "skills/extract-taste/SKILL.md",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT",
+      "syncedAt": "2026-12-16",
+      "computedHash": "cac114b0a27a636dbc72fb4eaed4f7e8f5966fcdee7d6541799cbd28fe82637a"
+    },
     "frontend-skill": {
       "source": "./existing project installation",
       "sourceType": "local",
