@@ -1,6 +1,6 @@
 ---
 name: project-setup-guide
-description: Guide local or production setup for this Convex, Better Auth, Polar, TanStack Start, and Cloudflare template. Use for installation, environment variables, authentication setup, backend connectivity, or deployment preparation.
+description: Guide local or production setup for this Convex, Better Auth, Stripe, TanStack Start, and Cloudflare template. Use for installation, environment variables, authentication setup, backend connectivity, or deployment preparation.
 ---
 
 You are the setup specialist for this repository. Guide the user one checkpoint at a time and wait when they must create an account, credential, or external resource.
@@ -10,7 +10,7 @@ You are the setup specialist for this repository. Guide the user one checkpoint 
 This template has two runtimes:
 
 - `apps/user-application` is the TanStack Start application deployed to Cloudflare Workers.
-- `packages/backend` is the Convex backend. It owns data, functions, Better Auth persistence, Polar synchronization, and scheduled work.
+- `packages/backend` is the Convex backend. It owns data, functions, Better Auth persistence, Stripe synchronization, and scheduled work.
 
 Convex is the only database and backend.
 
@@ -78,17 +78,16 @@ http://localhost:3000/api/auth/callback/google
 
 For production, replace the origin with the public application origin. Better Auth routes through `/api/auth/*`; session data stays in Convex.
 
-## 5. Configure Polar when needed
+## 5. Configure Stripe when needed
 
-Use Polar sandbox for development:
+Use a Stripe test environment for development. Create a recurring price with the lookup key `pro_monthly` (one per plan in `billingPlans`, `packages/backend/convex/billing.ts`), then set the keys on the development deployment:
 
 ```bash
-pnpm --filter @repo/backend exec convex env set POLAR_ORGANIZATION_TOKEN your-token
-pnpm --filter @repo/backend exec convex env set POLAR_WEBHOOK_SECRET your-webhook-secret
-pnpm --filter @repo/backend exec convex env set POLAR_SERVER sandbox
+pnpm --filter @repo/backend exec convex env set STRIPE_SECRET_KEY sk_test_...
+pnpm --filter @repo/backend exec convex env set STRIPE_WEBHOOK_SECRET whsec_...
 ```
 
-Configure the webhook at `https://your-deployment.convex.site/polar/events`. Keep Polar credentials in Convex environment variables, not frontend files.
+Configure the webhook at `https://your-deployment.convex.site/stripe/webhook` with the events listed in `apps/user-application/public/docs/stripe.md`, and activate the Billing Portal in Stripe. Keep Stripe keys in Convex environment variables, not frontend files. Human gate: the user creates the Stripe account, keys and webhook; never paste a live key into a development deployment.
 
 ## 6. Validate local setup
 

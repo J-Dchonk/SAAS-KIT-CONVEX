@@ -2,7 +2,7 @@
 
 ## What Convex owns
 
-Convex is the primary backend and data platform for this template variant. It owns application data, reactive functions, Better Auth persistence, Polar synchronization, HTTP Actions, and future scheduled work. Cloudflare still runs the TanStack Start frontend and SSR worker.
+Convex is the primary backend and data platform for this template variant. It owns application data, reactive functions, Better Auth persistence, Stripe synchronization, HTTP Actions, and future scheduled work. Cloudflare still runs the TanStack Start frontend and SSR worker.
 
 Backend code lives in `packages/backend/convex/`.
 
@@ -10,7 +10,7 @@ Backend code lives in `packages/backend/convex/`.
 
 Convex stores JSON-like documents in tables. Every document receives `_id` and `_creationTime` system fields. The application schema is declared in `packages/backend/convex/schema.ts`.
 
-The Better Auth and Polar components keep their own isolated tables. Do not duplicate those tables in the application schema.
+The Better Auth and Stripe components keep their own isolated tables. Do not duplicate those tables in the application schema.
 
 ## Schema and validators
 
@@ -70,7 +70,7 @@ When the mutation commits, every client subscribed to the affected query receive
 
 ## Actions
 
-Actions can call external APIs and can run longer than queries or mutations. They cannot access `ctx.db` directly. Use them for work such as generating a Polar checkout URL. Call an internal query or mutation when an action needs database data or writes.
+Actions can call external APIs and can run longer than queries or mutations. They cannot access `ctx.db` directly. Use them for work such as generating a Stripe Checkout URL. Call an internal query or mutation when an action needs database data or writes.
 
 ## Indexes
 
@@ -131,4 +131,4 @@ Public routes never require Better Auth or a Convex token. A public component ca
 
 Each public function owns its argument validation and abuse controls. Add rate limiting or bot verification when a real form, agent, or paid operation needs it. Do not add a second provider or a generic anonymous persistence layer.
 
-`VITE_CONVEX_URL` and `VITE_CONVEX_SITE_URL` are public deployment endpoints. Browser bundles must contain them, so configure them as ordinary build variables. Credentials such as `CONVEX_DEPLOY_KEY`, OAuth client secrets, Better Auth secrets, and Polar tokens remain secrets.
+`VITE_CONVEX_URL` and `VITE_CONVEX_SITE_URL` are public deployment endpoints. Browser bundles must contain them, so configure them as ordinary build variables. Credentials such as `CONVEX_DEPLOY_KEY`, OAuth client secrets, Better Auth secrets, and Stripe keys remain secrets.

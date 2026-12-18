@@ -25,7 +25,7 @@ install
 
 Do not configure a second automatic deploy for the same production environment. Competing systems can publish different commits or build with different variables.
 
-Convex uses `CONVEX_DEPLOY_KEY` for non-interactive authentication, while Wrangler uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in CI. An operator running Wrangler manually may use an authenticated local session. `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL`, `SITE_URL`, `GOOGLE_CLIENT_ID`, `POLAR_SERVER`, and `CLOUDFLARE_ACCOUNT_ID` are configuration rather than application secrets.
+Convex uses `CONVEX_DEPLOY_KEY` for non-interactive authentication, while Wrangler uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in CI. An operator running Wrangler manually may use an authenticated local session. `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL`, `SITE_URL`, `GOOGLE_CLIENT_ID`, and `CLOUDFLARE_ACCOUNT_ID` are configuration rather than application secrets.
 
 ## Provider-neutral commands
 

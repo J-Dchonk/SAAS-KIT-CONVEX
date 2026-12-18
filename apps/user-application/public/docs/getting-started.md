@@ -5,7 +5,7 @@
 The workspace has two runtime boundaries:
 
 - `apps/user-application` runs TanStack Start on Cloudflare Workers.
-- `packages/backend` runs the Convex database, functions, Better Auth, and Polar integration.
+- `packages/backend` runs the Convex database, functions, Better Auth, and Stripe integration.
 
 The root creates one passive Convex client. Public pages do not request an authentication session or token, and they contact Convex only when a component calls a public function. The private `/app` route adds Better Auth to the same client before it renders private data.
 
@@ -55,7 +55,7 @@ Continue with these guides:
 
 1. [Convex](/docs/convex) for the data model and function architecture.
 2. [Authentication](/docs/authentication) for Better Auth and Google OAuth.
-3. [Polar](/docs/polar) for products, checkout, and webhooks.
+3. [Stripe](/docs/stripe) for plans, checkout, and webhooks.
 4. [Environments](/docs/environments) before creating any cloud deployment.
 
 ## Validate a change

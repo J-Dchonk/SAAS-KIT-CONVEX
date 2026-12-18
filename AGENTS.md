@@ -9,13 +9,17 @@ Use `staging` as the integration branch. Start feature branches from the latest 
 This is a pnpm monorepo with two intentional boundaries:
 
 - `apps/user-application`: `jd-convex-start-app`, the TanStack Start user-facing application deployed on Cloudflare. It owns UI, SSR, TanStack Server Functions, authentication-facing application logic, and the existing billing experience.
-- `packages/backend`: `@repo/backend`, the Convex backend. It owns the database, queries, mutations, actions, HTTP Actions, Better Auth persistence, Polar synchronization, and scheduled or asynchronous backend work.
+- `packages/backend`: `@repo/backend`, the Convex backend. It owns the database, queries, mutations, actions, HTTP Actions, Better Auth persistence, Stripe synchronization, and scheduled or asynchronous backend work.
 
 The frontend has one passive Convex client at the root. Public routes stay independent from Better Auth and Convex tokens, and may call public Convex functions directly. Keep Better Auth and token retrieval inside `/app`; keep validation, authorization, and abuse controls in each relevant Convex function.
 
 Demo and example files are intentional teaching/reference material in the template. Do not remove them unless explicitly requested.
 
 Downstream applications created from this template may remove demo UI and examples once equivalent production implementations exist.
+
+## Billing
+
+Stripe through its official integration: the `@convex-dev/stripe` component, used in `packages/backend/convex/billing.ts`. Never write a custom Stripe webhook or store card data. Access is granted from the subscription stored by the signed webhook, never from a Checkout redirect. Plans are linked to Stripe prices by lookup key in `billingPlans` in `packages/backend/convex/billing.ts`. See `apps/user-application/public/docs/stripe.md`.
 
 ## Commands
 

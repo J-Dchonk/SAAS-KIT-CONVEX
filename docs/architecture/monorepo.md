@@ -8,7 +8,7 @@
 
 ## Convex backend
 
-`packages/backend` is the Convex project published inside the workspace as `@repo/backend`. It owns application data, queries, mutations, actions, HTTP Actions, Better Auth persistence, Polar webhook synchronization, and future scheduled work.
+`packages/backend` is the Convex project published inside the workspace as `@repo/backend`. It owns application data, queries, mutations, actions, HTTP Actions, Better Auth persistence, Stripe webhook synchronization, and future scheduled work.
 
 The root creates one TanStack Query client and one passive Convex client. Public routes can call public Convex functions directly, but they do not request a Better Auth session or token. The private `/_auth` layout behind `/app` reads the server token and mounts the authenticated provider with the same Convex client. Private loaders check authentication before preloading data, and Convex functions enforce identity again on the backend.
 
