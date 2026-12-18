@@ -115,6 +115,7 @@ if (existsSync(at(`${app}/wrangler.jsonc`))) {
 }
 replaceOnce("AGENTS.md", /^# .+$/m, `# ${name}`);
 replaceOnce("README.md", /^# .+$/m, `# ${name}`);
+replaceOnce("README.md", /## Start a new project\n[\s\S]*?\n(?=## )/, "");
 
 // Agent rules: the demo folder and the served tutorials are gone.
 replaceOnce("AGENTS.md", /\n- `[^`]+\/src\/demo\/` and the `\/docs` pages are kit teaching material[^\n]*/, "");

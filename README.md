@@ -11,6 +11,18 @@ Cloudflare owns the frontend worker and static assets. Convex is the only applic
 
 The root exposes one passive Convex client. Public routes require neither Better Auth nor a Convex token, and a public component can call a public Convex function directly. The private `/app` boundary owns authenticated Convex access.
 
+## Start a new project
+
+Copy the kit into a new repository, then rename it and remove the kit's demo and `/docs` pages:
+
+```bash
+pnpm install
+pnpm kit:init my-project          # lists the changes
+pnpm kit:init my-project --yes    # applies them, then rebuilds
+```
+
+The tutorials move to `docs/guides/`; sign-in, billing and the database stay. Run it once, in the new repository only.
+
 ## Setup
 
 ```bash
