@@ -114,4 +114,4 @@ VITE_CONVEX_SITE_URL="https://your-deployment.convex.site"
 
 Run `pnpm run validate:deployment-env` before a production mutation. The release owner should then run the normal validation, deploy Convex, build with the production URLs, and deploy the Cloudflare Worker. Use `pnpm deploy:backend` and `pnpm deploy:user-application` only after the user explicitly requests deployment.
 
-Never edit `dist` or `.wrangler` output. The production build checks generated artifacts for loopback URLs and known secret values.
+Never edit `dist` or `.cloudflare` output. The production build checks generated artifacts for loopback URLs and known secret values.

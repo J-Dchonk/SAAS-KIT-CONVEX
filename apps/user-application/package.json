@@ -3,13 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "dev": "cf dev --port 3000",
+    "build": "cf build",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "deploy": "wrangler deploy",
+    "typecheck": "cf workers types && tsc --noEmit",
+    "deploy": "cf deploy --prebuilt",
     "serve": "vite preview",
-    "cf-typegen": "wrangler types --env-file .env.example --env-interface Env"
+    "types": "cf workers types"
   },
   "dependencies": {
     "@convex-dev/better-auth": "0.13.0",

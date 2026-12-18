@@ -2,11 +2,13 @@ import { readdir, readFile } from "node:fs/promises";
 import { basename, join, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const outputDirectory = join(root, "apps/user-application/dist");
+// What `cf deploy --prebuilt` uploads.
+const outputDirectory = join(root, "apps/user-application/.cloudflare/output");
 const sensitiveName = /(SECRET|PASSWORD|TOKEN|PRIVATE_KEY|API_KEY)/i;
 const dotenvNames = new Set([".env", ".env.local", ".dev.vars"]);
 
 const ignoredSourceDirectories = new Set([
+  ".cloudflare",
   ".git",
   ".wrangler",
   "dist",
