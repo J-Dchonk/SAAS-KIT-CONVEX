@@ -6,9 +6,9 @@ and flushes immediately in the Cloudflare Worker.
 
 Instrumented events:
 
-- `customer_portal_opened` when a customer opens the Polar portal
+- `customer_portal_opened` when a customer opens the Stripe Billing Portal
 
-Exceptions in the portal flow are also reported. The Convex Polar component
+Exceptions in the portal flow are also reported. The Convex Stripe component
 owns checkout and subscription synchronization; it does not duplicate every
 backend event into PostHog. Production requires
 the `POSTHOG_API_KEY` and `POSTHOG_HOST` Cloudflare secrets to be configured

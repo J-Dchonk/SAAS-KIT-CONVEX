@@ -19,7 +19,7 @@ import {
   AlertCircle,
   Code2,
 } from "lucide-react";
-import { examplefunction } from "@/core/functions/example-functions";
+import { examplefunction } from "@/demo/server/example-functions";
 
 export function MiddlewareDemo() {
   const [inputValue, setInputValue] = React.useState("Bonjour TanStack Start !");
@@ -207,10 +207,10 @@ export function MiddlewareDemo() {
                     </p>
                     <ul className="space-y-1 ml-4">
                       <li>
-                        • <code>src/core/middleware/example-middleware.ts</code>
+                        • <code>src/demo/server/example-middleware.ts</code>
                       </li>
                       <li>
-                        • <code>src/core/functions/example-functions.ts</code>
+                        • <code>src/demo/server/example-functions.ts</code>
                       </li>
                     </ul>
                   </div>

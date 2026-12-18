@@ -8,12 +8,12 @@ This glossary names the small set of product concepts shared by the authenticati
 An authenticated person who can access protected application routes.
 _Avoid_: Account, member
 
-**Polar customer**:
-The billing identity that Polar links to one User.
+**Stripe customer**:
+The billing identity that Stripe links to one User by its Better Auth ID.
 _Avoid_: User, account
 
 **Subscription**:
-A Polar-managed recurring entitlement associated with a Polar customer and product.
+A Stripe-managed recurring entitlement associated with a Stripe customer and a plan, mirrored in Convex by the signed webhook.
 _Avoid_: Plan, membership
 
 **Realtime note**:

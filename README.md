@@ -5,11 +5,23 @@ A Convex-native variant of the JD SaaS Kit. It keeps the TanStack Start and Clou
 ## Architecture
 
 - `apps/user-application` (`jd-convex-start-app`): TanStack Start UI and SSR on Cloudflare, existing authentication UX, billing screens, and framework-owned Server Functions.
-- `packages/backend` (`@repo/backend`): Convex schema, queries, mutations, actions, HTTP Actions, Better Auth component, and Polar component.
+- `packages/backend` (`@repo/backend`): Convex schema, queries, mutations, actions, HTTP Actions, Better Auth component, and Stripe component.
 
 Cloudflare owns the frontend worker and static assets. Convex is the only application database and backend platform in this variant.
 
 The root exposes one passive Convex client. Public routes require neither Better Auth nor a Convex token, and a public component can call a public Convex function directly. The private `/app` boundary owns authenticated Convex access.
+
+## Start a new project
+
+Copy the kit into a new repository, then rename it and remove the kit's demo and `/docs` pages:
+
+```bash
+pnpm install
+pnpm kit:init my-project          # lists the changes
+pnpm kit:init my-project --yes    # applies them, then rebuilds
+```
+
+The tutorials move to `docs/guides/`; sign-in, billing and the database stay. Run it once, in the new repository only.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { exampleMiddlewareWithContext } from "@/core/middleware/example-middleware";
+import { exampleMiddlewareWithContext } from "@/demo/server/example-middleware";
 // import { env } from "cloudflare:workers";
 
 const baseFunction = createServerFn().middleware([

@@ -55,5 +55,5 @@ export const internal: FilterApi<
 
 export const components = componentsGeneric() as unknown as {
   betterAuth: import("@convex-dev/better-auth/_generated/component.js").ComponentApi<"betterAuth">;
-  polar: import("@convex-dev/polar/_generated/component.js").ComponentApi<"polar">;
+  stripe: import("@convex-dev/stripe/_generated/component.js").ComponentApi<"stripe">;
 };

@@ -21,9 +21,8 @@ pnpm --filter @repo/backend exec convex env set SITE_URL https://your-app.exampl
 pnpm --filter @repo/backend exec convex env set BETTER_AUTH_SECRET your-generated-secret
 pnpm --filter @repo/backend exec convex env set GOOGLE_CLIENT_ID your-client-id
 pnpm --filter @repo/backend exec convex env set GOOGLE_CLIENT_SECRET your-client-secret
-pnpm --filter @repo/backend exec convex env set POLAR_ORGANIZATION_TOKEN your-token
-pnpm --filter @repo/backend exec convex env set POLAR_WEBHOOK_SECRET your-webhook-secret
-pnpm --filter @repo/backend exec convex env set POLAR_SERVER production
+pnpm --filter @repo/backend exec convex env set STRIPE_SECRET_KEY sk_live_...
+pnpm --filter @repo/backend exec convex env set STRIPE_WEBHOOK_SECRET whsec_...
 ```
 
 `SITE_URL` is also the only origin used to construct checkout success and customer portal return URLs. The browser cannot supply a different redirect origin.
@@ -47,8 +46,8 @@ Configure the following secrets in the single system responsible for production 
 - `CLOUDFLARE_API_TOKEN`
 - `BETTER_AUTH_SECRET`
 - `GOOGLE_CLIENT_SECRET`
-- `POLAR_ORGANIZATION_TOKEN`
-- `POLAR_WEBHOOK_SECRET`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
 
 Add these non-secret environment variables:
 

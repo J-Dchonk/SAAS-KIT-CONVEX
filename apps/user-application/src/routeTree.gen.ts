@@ -16,9 +16,9 @@ import { Route as AuthAppIndexRouteImport } from './routes/_auth/app/index'
 import { Route as StaticDocsIndexRouteImport } from './routes/_static/docs/index'
 import { Route as StaticDocsNameRouteImport } from './routes/_static/docs/$name'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
-import { Route as AuthAppPolarPortalRouteImport } from './routes/_auth/app/polar/portal'
-import { Route as AuthAppPolarSubscriptionsRouteImport } from './routes/_auth/app/polar/subscriptions'
-import { Route as AuthAppPolarCheckoutSuccessRouteImport } from './routes/_auth/app/polar/checkout.success'
+import { Route as AuthAppBillingIndexRouteImport } from './routes/_auth/app/billing/index'
+import { Route as AuthAppBillingPortalRouteImport } from './routes/_auth/app/billing/portal'
+import { Route as AuthAppBillingSuccessRouteImport } from './routes/_auth/app/billing/success'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,23 +53,21 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthAppPolarPortalRoute = AuthAppPolarPortalRouteImport.update({
-  id: '/app/polar/portal',
-  path: '/app/polar/portal',
+const AuthAppBillingIndexRoute = AuthAppBillingIndexRouteImport.update({
+  id: '/app/billing/',
+  path: '/app/billing/',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthAppPolarSubscriptionsRoute =
-  AuthAppPolarSubscriptionsRouteImport.update({
-    id: '/app/polar/subscriptions',
-    path: '/app/polar/subscriptions',
-    getParentRoute: () => AuthRouteRoute,
-  } as any)
-const AuthAppPolarCheckoutSuccessRoute =
-  AuthAppPolarCheckoutSuccessRouteImport.update({
-    id: '/app/polar/checkout/success',
-    path: '/app/polar/checkout/success',
-    getParentRoute: () => AuthRouteRoute,
-  } as any)
+const AuthAppBillingPortalRoute = AuthAppBillingPortalRouteImport.update({
+  id: '/app/billing/portal',
+  path: '/app/billing/portal',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthAppBillingSuccessRoute = AuthAppBillingSuccessRouteImport.update({
+  id: '/app/billing/success',
+  path: '/app/billing/success',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,9 +75,9 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/': typeof AuthAppIndexRoute
   '/docs/': typeof StaticDocsIndexRoute
-  '/app/polar/portal': typeof AuthAppPolarPortalRoute
-  '/app/polar/subscriptions': typeof AuthAppPolarSubscriptionsRoute
-  '/app/polar/checkout/success': typeof AuthAppPolarCheckoutSuccessRoute
+  '/app/billing/portal': typeof AuthAppBillingPortalRoute
+  '/app/billing/success': typeof AuthAppBillingSuccessRoute
+  '/app/billing/': typeof AuthAppBillingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -87,9 +85,9 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app': typeof AuthAppIndexRoute
   '/docs': typeof StaticDocsIndexRoute
-  '/app/polar/portal': typeof AuthAppPolarPortalRoute
-  '/app/polar/subscriptions': typeof AuthAppPolarSubscriptionsRoute
-  '/app/polar/checkout/success': typeof AuthAppPolarCheckoutSuccessRoute
+  '/app/billing/portal': typeof AuthAppBillingPortalRoute
+  '/app/billing/success': typeof AuthAppBillingSuccessRoute
+  '/app/billing': typeof AuthAppBillingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -100,9 +98,9 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_auth/app/': typeof AuthAppIndexRoute
   '/_static/docs/': typeof StaticDocsIndexRoute
-  '/_auth/app/polar/portal': typeof AuthAppPolarPortalRoute
-  '/_auth/app/polar/subscriptions': typeof AuthAppPolarSubscriptionsRoute
-  '/_auth/app/polar/checkout/success': typeof AuthAppPolarCheckoutSuccessRoute
+  '/_auth/app/billing/portal': typeof AuthAppBillingPortalRoute
+  '/_auth/app/billing/success': typeof AuthAppBillingSuccessRoute
+  '/_auth/app/billing/': typeof AuthAppBillingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,9 +110,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/app/'
     | '/docs/'
-    | '/app/polar/portal'
-    | '/app/polar/subscriptions'
-    | '/app/polar/checkout/success'
+    | '/app/billing/portal'
+    | '/app/billing/success'
+    | '/app/billing/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,9 +120,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/app'
     | '/docs'
-    | '/app/polar/portal'
-    | '/app/polar/subscriptions'
-    | '/app/polar/checkout/success'
+    | '/app/billing/portal'
+    | '/app/billing/success'
+    | '/app/billing'
   id:
     | '__root__'
     | '/'
@@ -134,9 +132,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/_auth/app/'
     | '/_static/docs/'
-    | '/_auth/app/polar/portal'
-    | '/_auth/app/polar/subscriptions'
-    | '/_auth/app/polar/checkout/success'
+    | '/_auth/app/billing/portal'
+    | '/_auth/app/billing/success'
+    | '/_auth/app/billing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -197,25 +195,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/app/polar/portal': {
-      id: '/_auth/app/polar/portal'
-      path: '/app/polar/portal'
-      fullPath: '/app/polar/portal'
-      preLoaderRoute: typeof AuthAppPolarPortalRouteImport
+    '/_auth/app/billing/': {
+      id: '/_auth/app/billing/'
+      path: '/app/billing'
+      fullPath: '/app/billing/'
+      preLoaderRoute: typeof AuthAppBillingIndexRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_auth/app/polar/subscriptions': {
-      id: '/_auth/app/polar/subscriptions'
-      path: '/app/polar/subscriptions'
-      fullPath: '/app/polar/subscriptions'
-      preLoaderRoute: typeof AuthAppPolarSubscriptionsRouteImport
+    '/_auth/app/billing/portal': {
+      id: '/_auth/app/billing/portal'
+      path: '/app/billing/portal'
+      fullPath: '/app/billing/portal'
+      preLoaderRoute: typeof AuthAppBillingPortalRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_auth/app/polar/checkout/success': {
-      id: '/_auth/app/polar/checkout/success'
-      path: '/app/polar/checkout/success'
-      fullPath: '/app/polar/checkout/success'
-      preLoaderRoute: typeof AuthAppPolarCheckoutSuccessRouteImport
+    '/_auth/app/billing/success': {
+      id: '/_auth/app/billing/success'
+      path: '/app/billing/success'
+      fullPath: '/app/billing/success'
+      preLoaderRoute: typeof AuthAppBillingSuccessRouteImport
       parentRoute: typeof AuthRouteRoute
     }
   }
@@ -223,16 +221,16 @@ declare module '@tanstack/react-router' {
 
 interface AuthRouteRouteChildren {
   AuthAppIndexRoute: typeof AuthAppIndexRoute
-  AuthAppPolarPortalRoute: typeof AuthAppPolarPortalRoute
-  AuthAppPolarSubscriptionsRoute: typeof AuthAppPolarSubscriptionsRoute
-  AuthAppPolarCheckoutSuccessRoute: typeof AuthAppPolarCheckoutSuccessRoute
+  AuthAppBillingPortalRoute: typeof AuthAppBillingPortalRoute
+  AuthAppBillingSuccessRoute: typeof AuthAppBillingSuccessRoute
+  AuthAppBillingIndexRoute: typeof AuthAppBillingIndexRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthAppIndexRoute: AuthAppIndexRoute,
-  AuthAppPolarPortalRoute: AuthAppPolarPortalRoute,
-  AuthAppPolarSubscriptionsRoute: AuthAppPolarSubscriptionsRoute,
-  AuthAppPolarCheckoutSuccessRoute: AuthAppPolarCheckoutSuccessRoute,
+  AuthAppBillingPortalRoute: AuthAppBillingPortalRoute,
+  AuthAppBillingSuccessRoute: AuthAppBillingSuccessRoute,
+  AuthAppBillingIndexRoute: AuthAppBillingIndexRoute,
 }
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(

@@ -14,7 +14,7 @@ export const documentationPages = [
   { name: "getting-started", label: "Getting started", description: "Install the workspace and run both local processes.", icon: BookOpen },
   { name: "convex", label: "Convex", description: "Schema, functions, indexes, realtime, and scheduling.", icon: Boxes },
   { name: "authentication", label: "Authentication", description: "Better Auth, Google OAuth, SSR, and authorization.", icon: KeyRound },
-  { name: "polar", label: "Polar", description: "Products, checkout, webhooks, and subscriptions.", icon: CreditCard },
+  { name: "stripe", label: "Stripe", description: "Plans, checkout, webhooks, and subscriptions.", icon: CreditCard },
   { name: "environments", label: "Environments", description: "Local values, cloud variables, and secrets.", icon: Settings2 },
   { name: "cloudflare", label: "Cloudflare", description: "Worker configuration and production builds.", icon: Cloud },
   { name: "deployment", label: "Deployment", description: "Provider-neutral Convex and Cloudflare releases.", icon: Rocket },

@@ -47,7 +47,7 @@ export function CoursePromoSection() {
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-primary mt-0.5" />
-                  <span className="text-sm">Paiements et abonnements avec Polar</span>
+                  <span className="text-sm">Paiements et abonnements avec Stripe</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-primary mt-0.5" />
@@ -76,7 +76,7 @@ export function CoursePromoSection() {
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-primary mt-0.5" />
                   <span className="text-sm">
-                    Better Auth et Polar
+                    Better Auth et Stripe
                   </span>
                 </div>
                 <div className="flex items-start gap-2">

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Home, Menu } from "lucide-react";
+import { CreditCard, Home, Menu } from "lucide-react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -16,7 +16,12 @@ const navigationItems: NavigationItem[] = [
   {
     name: "Tableau de bord",
     icon: Home,
-    href: "/dashboard",
+    href: "/app",
+  },
+  {
+    name: "Abonnement",
+    icon: CreditCard,
+    href: "/app/billing",
   },
 ];
 
@@ -61,7 +66,7 @@ export function Sidebar({ className }: SidebarProps) {
           <nav className="space-y-2">
             {navigationItems.map((item) => {
               const isActive = currentPath === item.href || 
-                (item.href !== "/dashboard" && currentPath.startsWith(item.href));
+                (item.href !== "/app" && currentPath.startsWith(item.href));
               
               return (
                 <Button
