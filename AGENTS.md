@@ -33,6 +33,7 @@ TanStack Start app on Cloudflare Workers, with Convex as the only backend, Bette
 Run from the repository root.
 
 ```bash
+pnpm kit:init <name>                 # new project only: rename, drop demo and /docs (lists changes; add --yes to apply)
 pnpm run setup                       # install, connect Convex Cloud, write local env
 pnpm dev                             # frontend on localhost:3000 and Convex dev together
 pnpm dev:backend                     # Convex only: push functions, regenerate _generated
@@ -48,7 +49,7 @@ pnpm skills:sync                     # after adding or removing a skill
 
 - Every public Convex function validates its arguments and checks who is calling; prefer `internalQuery`, `internalMutation` or `internalAction` for functions only backend code calls.
 - Public routes stay independent from Better Auth and Convex tokens; keep token retrieval inside `/app`.
-- `apps/user-application/src/demo/` holds the kit's teaching demos. Only demo pages import it; feature code stays independent of it. Keep it in the kit.
+- `apps/user-application/src/demo/` and the `/docs` pages are kit teaching material: they stay in the kit, and `pnpm kit:init <name>` removes them from a new project. Feature code never imports `src/demo/`.
 - Build with the libraries already installed. Add a state manager or a data-grid library only when a feature needs one; for data tables, add TanStack Table.
 - Ask before running migrations, deploying, or editing an existing `.env` file; preserve `.env` files byte-for-byte.
 

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "kit:init": "node scripts/kit-init.mjs",
     "setup": "pnpm install && pnpm --filter @repo/backend run setup",
     "dev:user-application": "pnpm --filter jd-convex-start-app run dev",
     "deploy:user-application": "pnpm run validate:production-env && pnpm --filter jd-convex-start-app run build && pnpm run validate:production-build && pnpm --filter jd-convex-start-app run deploy",
