@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ConvexRealtimeDemo } from '@/components/demo'
+import { ConvexRealtimeDemo } from '@/demo'
 
 export const Route = createFileRoute('/_auth/app/')({
   component: RouteComponent,
