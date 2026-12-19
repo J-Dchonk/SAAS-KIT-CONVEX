@@ -12,7 +12,7 @@
     "types": "cf workers types"
   },
   "dependencies": {
-    "@convex-dev/better-auth": "0.13.0",
+    "@convex-dev/better-auth": "0.13.1",
     "@convex-dev/react-query": "0.1.0",
     "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-collapsible": "^1.1.12",
@@ -28,10 +28,10 @@
     "@tanstack/react-router-devtools": "1.167.3",
     "@tanstack/react-router-ssr-query": "1.167.3",
     "@tanstack/react-start": "1.169.5",
-    "better-auth": "1.7.20",
+    "better-auth": "1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "convex": "1.49.0",
+    "convex": "1.52.0",
     "highlight.js": "^11.11.1",
     "lucide-react": "^0.476.0",
     "posthog-node": "5.49.2",
