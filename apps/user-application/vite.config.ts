@@ -37,18 +37,10 @@ const config = defineConfig(({ mode }) => {
         server: { entry: "./server.ts" },
       }),
       viteReact(),
-      cloudflare(
-        useShellOnly
-          ? {
-              configPath: "./config/cloudflare/wrangler.production.jsonc",
-              inspectorPort: false,
-              viteEnvironment: { name: "ssr" },
-            }
-          : {
-              inspectorPort: false,
-              viteEnvironment: { name: "ssr" },
-            },
-      ),
+      cloudflare({
+        inspectorPort: false,
+        viteEnvironment: { name: "ssr" },
+      }),
     ],
   };
 });

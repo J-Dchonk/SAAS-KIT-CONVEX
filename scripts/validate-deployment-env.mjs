@@ -1,7 +1,6 @@
 const publicConfig = [
   "CLOUDFLARE_ACCOUNT_ID",
   "GOOGLE_CLIENT_ID",
-  "POLAR_SERVER",
   "SITE_URL",
   "VITE_CONVEX_URL",
   "VITE_CONVEX_SITE_URL",
@@ -12,8 +11,8 @@ const privateConfig = [
   "CLOUDFLARE_API_TOKEN",
   "CONVEX_DEPLOY_KEY",
   "GOOGLE_CLIENT_SECRET",
-  "POLAR_ORGANIZATION_TOKEN",
-  "POLAR_WEBHOOK_SECRET",
+  "STRIPE_SECRET_KEY",
+  "STRIPE_WEBHOOK_SECRET",
 ];
 
 const errors = [];
@@ -21,11 +20,8 @@ for (const name of [...publicConfig, ...privateConfig]) {
   if (!process.env[name]?.trim()) errors.push(`${name} is required.`);
 }
 
-if (
-  process.env.POLAR_SERVER &&
-  !["sandbox", "production"].includes(process.env.POLAR_SERVER)
-) {
-  errors.push("POLAR_SERVER must be sandbox or production.");
+if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_SECRET_KEY.startsWith("sk_live_")) {
+  errors.push("STRIPE_SECRET_KEY must be a live key (sk_live_) for production.");
 }
 
 const expectedHostSuffix = {

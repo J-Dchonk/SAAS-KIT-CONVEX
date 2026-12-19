@@ -78,9 +78,9 @@ const templateFeatures = [
     highlight: true
   },
   {
-    image: "/polar.png",
-    title: "Paiements Polar",
-    description: "Gestion moderne des abonnements et des paiements avec une API pensée pour les développeurs.",
+    image: "/payments.svg",
+    title: "Paiements Stripe",
+    description: "Abonnements avec le composant Stripe de Convex : Checkout, portail client et webhooks signés.",
     badge: "Paiements",
     highlight: true
   },

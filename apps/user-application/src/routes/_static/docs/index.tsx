@@ -24,7 +24,7 @@ function DocumentationHome() {
               Une documentation qui suit le vrai chemin du projet
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Commencez en local, branchez Better Auth et Polar, puis déployez
+              Commencez en local, branchez Better Auth et Stripe, puis déployez
               Convex Cloud avant le Worker Cloudflare.
             </p>
           </div>
