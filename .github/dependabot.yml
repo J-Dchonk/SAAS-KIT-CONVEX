@@ -1,0 +1,46 @@
+# Veille des dépendances (Dependabot natif, sans IA).
+# - Alertes et correctifs de sécurité : en continu (réglages du dépôt).
+# - Mises à jour de versions : le lundi, patch et minor groupés en une PR vers staging.
+# - Majeures : exclues des PR, traitées à la main (elles restent visibles dans les alertes).
+# - Fusion à la main, CI verte obligatoire. Retour arrière : annuler la PR de mise à jour.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm (pnpm-lock.yaml)
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 3
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
