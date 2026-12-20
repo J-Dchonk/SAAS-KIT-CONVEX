@@ -63,28 +63,20 @@ describe("billing", () => {
     await expect(backend.query(api.billing.getCurrentSubscription, {})).rejects.toThrow("Unauthenticated");
   });
 
-  it("grants nothing before the webhook has stored a subscription", async () => {
+  it("only unlocks the owner's plan after the webhook and blocks a second checkout", async () => {
     const backend = createTestBackend();
-    const { client } = await createUser(backend, "new");
-    expect(await client.query(api.billing.getCurrentSubscription, {})).toBeNull();
-  });
-
-  it("reads the plan from the subscription stored by the webhook", async () => {
-    const backend = createTestBackend();
-    const { userId, client } = await createUser(backend, "paying");
+    const { userId, client } = await createUser(backend, "owner");
+    const other = await createUser(backend, "other");
+    expect(await client.query(api.billing.getCurrentSubscription, {}), "before webhook").toBeNull();
     await mirrorSubscription(backend, userId, "active");
     expect(await client.query(api.billing.getCurrentSubscription, {})).toMatchObject({
       plan: "pro",
       status: "active",
     });
-  });
-
-  it("never shows one user's subscription to another", async () => {
-    const backend = createTestBackend();
-    const paying = await createUser(backend, "owner");
-    const other = await createUser(backend, "other");
-    await mirrorSubscription(backend, paying.userId, "active");
-    expect(await other.client.query(api.billing.getCurrentSubscription, {})).toBeNull();
+    expect(await other.client.query(api.billing.getCurrentSubscription, {}), "other user").toBeNull();
+    await expect(client.action(api.billing.generateCheckoutLink, { plan: "pro" })).rejects.toThrow(
+      "customer portal",
+    );
   });
 
   it("ignores a subscription that is not active", async () => {
@@ -92,15 +84,6 @@ describe("billing", () => {
     const { userId, client } = await createUser(backend, "late");
     await mirrorSubscription(backend, userId, "incomplete");
     expect(await client.query(api.billing.getCurrentSubscription, {})).toBeNull();
-  });
-
-  it("sends a subscriber to the portal instead of a second checkout", async () => {
-    const backend = createTestBackend();
-    const { userId, client } = await createUser(backend, "twice");
-    await mirrorSubscription(backend, userId, "active");
-    await expect(client.action(api.billing.generateCheckoutLink, { plan: "pro" })).rejects.toThrow(
-      "customer portal",
-    );
   });
 
   it("refuses a plan that is not sold", async () => {
